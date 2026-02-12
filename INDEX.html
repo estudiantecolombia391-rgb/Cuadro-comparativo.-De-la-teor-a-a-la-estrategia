@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadro Comparativo - Planes Estratégicos de Talento Humano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .company-logos {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 30px;
+        }
+
+        .company-badge {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+
+        .nutresa-badge {
+            background: linear-gradient(135deg, #2d5f2e 0%, #4a9d4f 100%);
+            color: white;
+            border: 3px solid white;
+        }
+
+        .bancolombia-badge {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            border: 3px solid #000;
+        }
+
+        .table-container {
+            padding: 50px 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 40px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 25px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 4px solid;
+        }
+
+        th:first-child {
+            background: #34495e;
+            color: white;
+            border-color: #2c3e50;
+            width: 25%;
+        }
+
+        th:nth-child(2) {
+            background: linear-gradient(135deg, #2d5f2e 0%, #4a9d4f 100%);
+            color: white;
+            border-color: #1e4620;
+        }
+
+        th:nth-child(3) {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            border-color: #CC8800;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+            font-size: 0.95em;
+        }
+
+        td:first-child {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            border-right: 3px solid #dee2e6;
+        }
+
+        td:nth-child(2) {
+            background: #f0f8f0;
+            border-right: 2px solid #c8e6c9;
+        }
+
+        td:nth-child(3) {
+            background: #fffef0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .metric {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin: 2px;
+            font-size: 0.9em;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-top: 3px solid #dee2e6;
+        }
+
+        .footer h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .references {
+            font-size: 0.85em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .references p {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            text-indent: -20px;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .company-logos {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Cuadro Comparativo de Planes Estratégicos de Talento Humano</h1>
+            <p>Análisis comparativo entre sector industrial y servicios</p>
+            <div class="company-logos">
+                <div class="company-badge nutresa-badge">GRUPO NUTRESA</div>
+                <div class="company-badge bancolombia-badge">BANCOLOMBIA</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Grupo Nutresa<br><small>(Sector Industrial - Alimentos)</small></th>
+                        <th>Bancolombia<br><small>(Sector Servicios - Financiero)</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🎯 Filosofía Organizacional</td>
+                        <td>
+                            <strong>"Construir un mundo mejor donde el desarrollo sea para todos"</strong>
+                            <ul>
+                                <li>Pilares: Personas, Planeta, Prosperidad</li>
+                                <li>8 Talentos Nutresa + 8 Capacidades Corporativas</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <strong>"Ser el grupo financiero líder que marca tendencia"</strong>
+                            <ul>
+                                <li>Valores: Responsabilidad, Cercanía, Respeto</li>
+                                <li>Enfoque: "Des-robotizar el talento"</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🎓 Objetivos Estratégicos</td>
+                        <td>
+                            • Identificar y seleccionar talento global<br>
+                            • Desarrollar capacidades continuas<br>
+                            • Cultura incluyente y diversa<br>
+                            • Gestión DDHH y bienestar integral
+                        </td>
+                        <td>
+                            • Transformación digital (RPA/RDA)<br>
+                            • Desarrollar nuevas habilidades tecnológicas<br>
+                            • Aumentar productividad vía automatización<br>
+                            • Gestión del cambio organizacional
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🌍 Alcance</td>
+                        <td>
+                            <span class="metric">48,725 empleos</span>
+                            <span class="metric">19 países</span><br>
+                            América Latina, Norteamérica y Caribe
+                        </td>
+                        <td>
+                            <span class="metric">35,000 empleados</span>
+                            <span class="metric">14M clientes</span><br>
+                            Colombia, Panamá, Guatemala, El Salvador, PR
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🚀 Ejes Estratégicos</td>
+                        <td>
+                            • Atracción (LinkedIn 1M seguidores, IA)<br>
+                            • Desarrollo (54.66 hrs/empleado, $108MM)<br>
+                            • Retención (clima 84%, 3,170 teletrabajo)<br>
+                            • Diversidad e inclusión
+                        </td>
+                        <td>
+                            • Automatización (639 asistentes, 9,083 robots)<br>
+                            • Desarrollo capacidades (Prog. Auxiliares)<br>
+                            • Gestión del cambio<br>
+                            • Transformación cultural
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>⚙️ Metodologías</td>
+                        <td>
+                            • Modelo <span class="highlight">70/20/10</span> (liderazgo)<br>
+                            • #NutresaConversa (feedback continuo)<br>
+                            • Bootcamps digitales experienciales<br>
+                            • Benchmarking (Merco, Equipares, Ranking Par)
+                        </td>
+                        <td>
+                            • Journey: <span class="highlight">Discovery→Lab→Masificación</span><br>
+                            • Centro de Excelencia Operacional (CoE)<br>
+                            • Metodología Agile<br>
+                            • IPA (Intelligent Process Automation)
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🔗 Articulación Estratégica</td>
+                        <td>
+                            Alineado con propósito superior y estrategia de sostenibilidad (GRI, SASB, ODS). TH habilita transformación digital e innovación.
+                        </td>
+                        <td>
+                            Plan TH soporta experiencia superior al cliente. ROI <span class="highlight">1:14</span> demuestra aporte a resultados financieros.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🎯 Enfoque en Desarrollo</td>
+                        <td>
+                            <strong>Integral y continuo:</strong><br>
+                            • 29,098 colaboradores formados<br>
+                            • 15,000 en bilingüismo<br>
+                            • 2,277 en innovación<br>
+                            • 824 pasantías internas
+                        </td>
+                        <td>
+                            <strong>Transformacional tecnológico:</strong><br>
+                            • Reskilling/Upskilling en RPA, IA, analítica<br>
+                            • 234 auxiliares → 18% promocionados (2017)<br>
+                            • Nuevos roles: controladores de robots, analistas
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>📊 Indicadores Clave</td>
+                        <td>
+                            <span class="metric">Rotación: 24.82%</span>
+                            <span class="metric">Clima: 84%</span><br>
+                            <span class="metric">LTIFR: 3.63</span>
+                            <span class="metric">Evaluación: 61.8%</span><br>
+                            LinkedIn: 16M impresiones, 11.5% interacción
+                        </td>
+                        <td>
+                            <span class="metric">ROI: 1:14</span>
+                            <span class="metric">Eficiencia: +58.8%</span><br>
+                            <span class="metric">120,720 hrs liberadas/año</span><br>
+                            Satisfacción auxiliares: 89-96%
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>📈 Seguimiento y Control</td>
+                        <td>
+                            • Medición anual clima organizacional<br>
+                            • #NutresaConversa (evaluación continua)<br>
+                            • Rankings externos (Merco Talento - 3er lugar)<br>
+                            • Dashboard analítico LinkedIn
+                        </td>
+                        <td>
+                            • Monitoreo tiempo real asistentes (Jef. Monitoreo)<br>
+                            • Tableros control eficiencia<br>
+                            • Seguimiento ROI por fase Journey<br>
+                            • KPIs innovación/excelencia/experiencia cliente
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <h3>📚 Referencias Bibliográficas</h3>
+            <div class="references">
+                <p>Grupo Nutresa. (2024). <em>Informe de sostenibilidad 2024: Gestión del talento humano</em>. https://data.gruponutresa.com/informes/2024/Calidad-de-vida-y-empleo.pdf</p>
+                
+                <p>Grupo Nutresa. (2021). <em>Informe integrado 2021: Gestión e inclusión del talento humano</em>. https://data.gruponutresa.com/informes/2021/Informe_integrado_2021-Gestion_e_inclusion_del_talento_humano.pdf</p>
+                
+                <p>Bancolombia. (s.f.). <em>A tu lado con el motor clave para el cambio empresarial: La cultura. Empatía - Gestión de lo humano</em>. https://www.bancolombia.com/wcm/connect/www.bancolombia.com-26918/cccb9a2a-7fd2-423a-9d77-8cea36b254a8/Descargable_evento_Pymes_empatia_Gestion_de_lo_humano.pdf</p>
+                
+                <p>Otalvaro, J. I. (s.f.). <em>Transformación del talento: Automatización y centro de excelencia operacional</em> [Presentación]. Asociación Nacional de Empresarios de Colombia (ANDI). https://andi.com.co/Uploads/2%20Bancolombia.pdf</p>
+            </div>
+
+            <div class="note">
+                <strong>Nota:</strong> Elaboración propia basada en informes de sostenibilidad de Grupo Nutresa (2021, 2024), documentos de gestión humana de Bancolombia y presentación institucional ante ANDI. Análisis comparativo de planes estratégicos de Talento Humano en organizaciones líderes de diferentes sectores económicos en Colombia.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para imprimir o guardar como PDF
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                window.print();
+            }
+        });
+
+        // Mensaje de bienvenida
+        console.log('📊 Cuadro Comparativo de Planes Estratégicos de Talento Humano');
+        console.log('Presiona Ctrl+P para descargar como PDF');
+    </script>
+</body>
+</html>
